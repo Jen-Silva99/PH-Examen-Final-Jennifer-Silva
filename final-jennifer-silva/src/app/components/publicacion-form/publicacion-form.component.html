@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Nueva Publicación</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-item>
+    <ion-label position="stacked">Título (mínimo 5 caracteres)</ion-label>
+    <ion-input [(ngModel)]="publicacion.titulo" placeholder="Ej: Mascota Perdida"></ion-input>
+  </ion-item>
+
+  <div class="ion-margin-top ion-text-center">
+    <ion-button (click)="tomarFoto()" color="dark">
+      <ion-icon name="camera" slot="start"></ion-icon>
+      Tomar Fotografía
+    </ion-button>
+  </div>
+
+  <ion-card *ngIf="publicacion.imagen">
+    <img [src]="publicacion.imagen" />
+  </ion-card>
+
+  <ion-item class="ion-margin-top">
+    <ion-label position="stacked">Descripción (mínimo 20 caracteres)</ion-label>
+    <ion-textarea [(ngModel)]="publicacion.descripcion" rows="6" placeholder="Describe el aviso..."></ion-textarea>
+  </ion-item>
+
+  <ion-button expand="block" class="ion-margin-top" (click)="guardar()">
+    GUARDAR AVISO
+  </ion-button>
+
+</ion-content>

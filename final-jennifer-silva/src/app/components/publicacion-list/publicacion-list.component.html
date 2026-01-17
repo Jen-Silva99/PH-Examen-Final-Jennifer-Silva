@@ -1,0 +1,24 @@
+<ion-list>
+  <ion-item-sliding *ngFor="let p of publicaciones">
+    <ion-item>
+      <ion-thumbnail slot="start">
+        <ion-img [src]="p.imagen" alt="foto aviso" *ngIf="p.imagen"></ion-img>
+        <ion-img src="assets/icon/favicon.png" *ngIf="!p.imagen"></ion-img>
+      </ion-thumbnail>
+
+      <ion-label>
+        <h2>{{ p.titulo }}</h2>
+        <p>{{ p.fecha | date:'yyyy-MM-dd' }}</p>
+        <p class="ion-text-wrap">{{ p.descripcion }}</p>
+      </ion-label>
+
+      <ion-button fill="clear" color="danger" slot="end" (click)="confirmarEliminacion(p.id)">
+        <ion-icon name="trash"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-item-sliding>
+</ion-list>
+
+<div *ngIf="publicaciones.length === 0" class="ion-text-center ion-padding">
+  <p>No hay publicaciones aún.</p>
+</div>
